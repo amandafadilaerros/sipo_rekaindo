@@ -8,6 +8,7 @@ use App\Http\Controllers\CetakPDFController;
 use App\Http\Controllers\MemoController;
 use App\Http\Controllers\UndanganController;
 use App\Http\Controllers\RisalahController;
+use App\Http\Controllers\BeritaAcaraController;
 use App\Http\Controllers\KirimController;
 use App\Http\Controllers\NotifController;
 use App\Http\Controllers\ArsipController;
@@ -268,6 +269,14 @@ Route::middleware(['auth', 'role:2'])->group(function () {
     Route::get('/risalah/tambah-tanpa-undangan', [RisalahController::class, 'createCustom'])->name('admin.risalah-custom.add');
     Route::post('/risalah/store', [RisalahController::class, 'store'])->name('risalah.store');
     Route::get('/risalah/view/{id}', [RisalahController::class, 'view'])->name('view.risalahAdmin');
+
+    Route::get('/risalah/{id}/preview', [RisalahController::class, 'showFile'])->name('risalah.preview');
+
+    // berita acara
+    Route::get('/berita-acara/admin', [BeritaAcaraController::class, 'index'])->name('admin.berita-acara.index');
+    Route::get('/berita-acara/tambah', [BeritaAcaraController::class, 'create'])->name('admin.berita-acara.add');
+    Route::post('/berita-acara/store', [BeritaAcaraController::class, 'store'])->name('berita-acara.store');
+    Route::get('/berita-acara/view/{id}', [BeritaAcaraController::class, 'view'])->name('view.berita-acaraAdmin');
 
     Route::get('/risalah/{id}/preview', [RisalahController::class, 'showFile'])->name('risalah.preview');
 });

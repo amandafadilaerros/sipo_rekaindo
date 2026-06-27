@@ -1052,8 +1052,7 @@ class UndanganController extends Controller
             foreach ($request->file('lampiran') as $file) {
                 if ($file->isValid()) {
                     $ext = strtolower($file->getClientOriginalExtension());
-                    $folder = $ext === 'pdf' ? 'lampiran/undangan/pdf' :
-                            (in_array($ext, ['png', 'jpg', 'jpeg']) ? 'lampiran/undangan/image' : 'lampiran/undangan/other');
+                    $folder = $ext === 'pdf' ? 'lampiran/undangan/pdf' : (in_array($ext, ['png', 'jpg', 'jpeg']) ? 'lampiran/undangan/image' : 'lampiran/undangan/other');
 
                     $filename = time() . '_' . $file->getClientOriginalName();
                     $filePath = $file->storeAs($folder, $filename, 'public');
@@ -1231,7 +1230,6 @@ class UndanganController extends Controller
 
                     // Set nomor surat yang sudah di-generate
                     $undangan->nomor_undangan = $counter->nomor_surat_generated;
-
                 } catch (\Exception $e) {
                     // Log error dan gunakan fallback
                     \Illuminate\Support\Facades\Log::error('Generate nomor undangan gagal: ' . $e->getMessage());
@@ -1323,7 +1321,6 @@ class UndanganController extends Controller
                 'id_user' => $userId,
                 'updated_at' => now()
             ]);
-
         } elseif ($request->status == 'reject') {
             $undangan->tgl_disahkan = now();
 
@@ -1335,7 +1332,6 @@ class UndanganController extends Controller
             ]);
 
             $push->sendToUser($undangan->pembuat, 'Undangan Ditolak', $undangan->judul);
-
         } elseif ($request->status == 'correction') {
             Notifikasi::create([
                 'judul' => "Undangan Perlu Dikoreksi",
@@ -1345,7 +1341,6 @@ class UndanganController extends Controller
             ]);
 
             $push->sendToUser($undangan->pembuat, 'Undangan Perlu Dikoreksi', $undangan->judul);
-
         } else {
             $undangan->tgl_disahkan = null;
         }

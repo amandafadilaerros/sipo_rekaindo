@@ -8,7 +8,7 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('notification_token', function (Blueprint $table) {
+        Schema::create('notification_tokens', function (Blueprint $table) {
             $table->bigIncrements('id');
             $table->string('id_user', 255);
             $table->string('token', 255);

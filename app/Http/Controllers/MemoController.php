@@ -1637,7 +1637,7 @@ class MemoController extends Controller
                 $qrText = 'Disetujui oleh: ' . $authUser->firstname . ' ' . $authUser->lastname . "\nNomor Memo: " . ($memo->nomor_memo ?? '-') . "\nTanggal: " . $tglDisahkan->translatedFormat('l, d F Y H:i:s') . "\nDikeluarkan oleh website SIPO PT Rekaindo Global Jasa";
 
                 try {
-                    $memo->qr_approved_by = new QrCodeService()->generateWithLogo($qrText);
+                    $memo->qr_approved_by = (new QrCodeService())->generateWithLogo($qrText);
                 } catch (\Exception $e) {
                     Log::error('Generate QR Code gagal: ' . $e->getMessage());
                 }
